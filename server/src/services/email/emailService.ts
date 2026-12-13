@@ -19,7 +19,7 @@ interface BookingConfirmationParams {
 }
 
 class EmailService {
-  private transporter: nodemailer.Transporter | null = null;
+  private transporter: ReturnType<typeof nodemailer.createTransport> | null = null;
   private emailEnabled: boolean = false;
 
   constructor() {

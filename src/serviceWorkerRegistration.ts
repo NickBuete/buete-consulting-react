@@ -7,14 +7,14 @@ const isLocalhost = Boolean(
 );
 
 export const register = () => {
-  if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
-    const publicUrl = new URL((process as any).env.PUBLIC_URL, window.location.href);
+  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    const publicUrl = new URL(import.meta.env.BASE_URL, window.location.href);
     if (publicUrl.origin !== window.location.origin) {
       return;
     }
 
     window.addEventListener('load', () => {
-      const swUrl = `${process.env.PUBLIC_URL}/service-worker.js`;
+      const swUrl = `${import.meta.env.BASE_URL}service-worker.js`;
 
       if (isLocalhost) {
         checkValidServiceWorker(swUrl);
