@@ -1,7 +1,7 @@
 # Multi-stage build for optimal image size and security
 
 # Stage 1: Build
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -26,7 +26,7 @@ RUN npm run prisma:generate
 RUN npm run build
 
 # Stage 2: Production
-FROM node:18-alpine
+FROM node:22-alpine
 
 # Install security updates
 RUN apk upgrade --no-cache
