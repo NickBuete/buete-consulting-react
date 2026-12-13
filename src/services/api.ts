@@ -4,7 +4,7 @@ import { configureOfflineQueue, enqueueOfflineAction, processOfflineQueue } from
 
 const normalizeBaseUrl = (value: string) => value.replace(/\/+$/, '');
 
-const rawBaseUrl = normalizeBaseUrl(process.env.REACT_APP_API_URL || 'http://localhost:4000');
+const rawBaseUrl = normalizeBaseUrl(import.meta.env.REACT_APP_API_URL || 'http://localhost:4000');
 const hasApiSuffix = rawBaseUrl.endsWith('/api');
 
 export const SERVER_BASE_URL = hasApiSuffix ? rawBaseUrl.slice(0, -4) : rawBaseUrl;
